@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>PRESAGE – Événements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="event.css" />
+</head>
+<body data-event="portrait">
+  <div id="event-stage" class="event-stage">
+    <header class="event-hero">
+      <div class="event-hero-widget">
+        <section id="event-photos-presage" data-photos-carousel data-base="../" aria-label="Photos PRESAGE"></section>
+      </div>
+      <img class="event-hero__logo" src="../assets/presage_logo.png" alt="PRESAGE" />
+      <div class="event-hero__clock" aria-label="Heure actuelle"><span id="event-heure">--:--</span></div>
+      <div class="event-hero__titles">
+        <h1 class="event-hero__title" id="event-titre-page">Événements PRESAGE</h1>
+        <p class="event-hero__date" id="event-date">Chargement…</p>
+      </div>
+    </header>
+
+    <main class="event-content" aria-label="Événements PRESAGE">
+      <section id="event-cards" class="event-cards" aria-label="Liste des événements" aria-live="polite"></section>
+      <p id="event-message" class="event-message" role="status" hidden></p>
+    </main>
+
+    <footer class="event-footer" aria-label="UFR3S Médecine et Université de Lille">
+      <img src="../assets/ufr3s_logo.png" alt="UFR3S Médecine · Université de Lille" class="event-footer__logo" />
+    </footer>
+  </div>
+  <link rel="stylesheet" href="../css/photos-carousel.css" />
+  <script src="../js/photos-carousel.js" defer></script>
+  <!-- event.js charge ../data/event.json ; les images des cartes sont résolues depuis l’URL de ce JSON. -->
+  <script src="event.js" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

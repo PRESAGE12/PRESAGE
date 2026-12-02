@@ -1,0 +1,139 @@
+/* PRESAGE — événements, canevas portrait 1080 × 1920. Classes isolées event-*. */
+:root {
+  --event-bg: #203864;
+  --event-card-bg: rgba(255,255,255,.12);
+  --event-cell-bg: rgba(32,56,100,.68);
+  --event-border: rgba(255,255,255,.34);
+  --event-text: #fff;
+  --event-muted: rgba(255,255,255,.78);
+  --event-footer-bg: #fff;
+  --event-font: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --event-stage-w: 1080px;
+  --event-stage-h: 1920px;
+  --event-hero-h: 600px;
+  --event-footer-h: 150px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden; background: #0f1d38;
+  font-family: var(--event-font); color: var(--event-text); cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+.event-stage {
+  position: fixed; top: 50%; left: 50%; transform-origin: center center;
+  width: var(--event-stage-w); height: var(--event-stage-h); background: var(--event-bg);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.event-hero { position: relative; flex: 0 0 var(--event-hero-h); background: var(--event-bg); }
+.event-hero-widget {
+  position: absolute; inset: 0 0 auto; width: 100%; height: 75%;
+  flex-shrink: 0; margin: 0; overflow: hidden; z-index: 0;
+}
+.event-hero-widget rssapp-carousel { display: block; width: 100%; height: 100%; }
+.event-hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%;
+  background: var(--event-bg); clip-path: polygon(0 0, 100% 30%, 100% 100%, 0 100%);
+  z-index: 1; pointer-events: none;
+}
+.event-hero__logo { position: absolute; right: 96px; bottom: 75px; width: 190px; height: auto; z-index: 3; }
+.event-hero__titles { position: absolute; left: 60px; bottom: 28px; z-index: 2; max-width: 720px; }
+.event-hero__title {
+  font-size: 58px; font-weight: 700; letter-spacing: .2px; padding-bottom: 12px;
+  border-bottom: 2px solid rgba(255,255,255,.55); display: inline-block;
+}
+.event-hero__date { margin-top: 14px; padding-left: 78px; font-size: 40px; font-weight: 500; color: var(--event-muted); }
+.event-hero__clock {
+  position: absolute; left: 795px; top: 516px; width: 182px; height: 65px; z-index: 3;
+  display: flex; align-items: center; justify-content: center; border-radius: 32.5px;
+  background: rgba(32,56,100,.8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+#event-heure {
+  font-family: "Montserrat", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 42px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.event-content {
+  flex: 1 1 auto; min-height: 0; padding: 16px 40px 20px;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.event-cards {
+  flex: 1 1 0; min-height: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr); align-content: stretch; gap: 16px;
+  overflow: hidden;
+}
+.event-cards.event-count-1 { gap: 18px; }
+.event-cards.event-count-2 { grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.event-cards.event-count-3 { grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.event-cards.event-count-4 { grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.event-cards.event-count-5, .event-cards.event-count-6 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 10px;
+}
+
+/* Une carte = image, titre, description ; le cadre translucide est conservé. */
+.event-card {
+  min-width: 0; min-height: 0; height: 100%; overflow: hidden;
+  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+  gap: 10px; padding: 18px 24px 16px;
+  background: var(--event-card-bg); border: 2px solid var(--event-border); border-radius: 22px;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  text-align: center;
+}
+.event-card__image {
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  border-radius: 18px !important;
+  object-fit: cover !important;
+  overflow: hidden;
+}
+.event-card__title {
+  flex: 0 0 auto; max-width: 100%;
+  font-size: 38px; line-height: 1.12; font-weight: 700; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+.event-card__description {
+  flex: 0 0 auto; max-width: 100%;
+  font-size: 27px; line-height: 1.25; font-weight: 400; color: rgba(255,255,255,.9);
+  overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+}
+.event-card:not(.event-card--with-image) { justify-content: center; }
+
+/* Une seule carte remplit toujours le panneau : image généreuse et typographie agrandie. */
+.event-cards.event-count-1 .event-card { gap: 18px; padding: 30px 42px 28px; }
+.event-cards.event-count-1 .event-card__image { padding: 14px; }
+.event-cards.event-count-1 .event-card__title {
+  font-size: clamp(54px, 6.1vw, 68px); line-height: 1.1;
+  -webkit-line-clamp: 3; line-clamp: 3;
+}
+.event-cards.event-count-1 .event-card__description {
+  font-size: clamp(34px, 4vw, 44px); line-height: 1.28;
+  -webkit-line-clamp: 5; line-clamp: 5;
+}
+.event-cards.event-count-2 .event-card { gap: 12px; padding: 18px 24px; }
+.event-cards.event-count-2 .event-card__image { padding: 8px; }
+.event-cards.event-count-3 .event-card { gap: 7px; padding: 12px 18px; }
+.event-cards.event-count-3 .event-card__title { font-size: 29px; }
+.event-cards.event-count-3 .event-card__description { font-size: 20px; line-height: 1.2; -webkit-line-clamp: 2; line-clamp: 2; }
+.event-cards.event-count-3 .event-card__image { padding: 7px; }
+.event-cards.event-count-4 .event-card { gap: 6px; padding: 12px 18px; }
+.event-cards.event-count-4 .event-card__title { font-size: 26px; }
+.event-cards.event-count-4 .event-card__description { font-size: 18px; line-height: 1.18; -webkit-line-clamp: 2; line-clamp: 2; }
+.event-cards.event-count-4 .event-card__image { padding: 6px; }
+.event-cards.event-count-5 .event-card, .event-cards.event-count-6 .event-card { gap: 5px; padding: 9px 15px; }
+.event-cards.event-count-5 .event-card__title, .event-cards.event-count-6 .event-card__title { font-size: 24px; -webkit-line-clamp: 2; line-clamp: 2; }
+.event-cards.event-count-5 .event-card__description, .event-cards.event-count-6 .event-card__description { font-size: 17px; line-height: 1.18; -webkit-line-clamp: 3; line-clamp: 3; }
+.event-cards.event-count-5 .event-card__image, .event-cards.event-count-6 .event-card__image { padding: 5px; }
+.event-message { flex: 1 1 auto; min-height: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--event-muted); font-size: 30px; }
+.event-message[hidden], .event-cards[hidden] { display: none; }
+.event-footer {
+  flex: 0 0 var(--event-footer-h); width: 100%; background: var(--event-footer-bg);
+  display: flex; align-items: center; justify-content: center; gap: 28px; padding: 5px 32px; z-index: 4;
+}
+.event-footer__logo { display: block; width: auto; height: 140px; max-width: 90%; object-fit: contain; }
+@media (prefers-reduced-motion: no-preference) {
+  .event-card { animation: event-arrive .45s both; animation-delay: calc(var(--event-index, 0) * 55ms); }
+  @keyframes event-arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+}
