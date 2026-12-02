@@ -7,7 +7,10 @@
   const STAGE = { width: 1080, height: 1920 };
   const byId = (id) => document.getElementById(id);
 
-
+  function fitStage() {
+    const scale = Math.min(window.innerWidth / STAGE.width, window.innerHeight / STAGE.height);
+    byId('stage').style.transform = `translate(-50%, -50%) scale(${scale})`;
+  }
   function updateClock() {
     const now = new Date();
     byId('event-heure').textContent = new Intl.DateTimeFormat('fr-FR', {
@@ -109,6 +112,8 @@
     }
   }
   function init() {
+    fitStage();
+    window.addEventListener('resize', fitStage);
     updateClock();
     window.setInterval(updateClock, 1000);
     loadData();
